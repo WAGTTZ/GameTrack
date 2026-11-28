@@ -85,7 +85,10 @@ type BugComment = {
 
 type ApiResponse<T> = T;
 
-const API_BASE_URL = 'http://localhost:3001';
+const API_BASE_URL =
+  window.location.hostname === "localhost"
+    ? "http://localhost:3001"
+    : "";
 
 async function apiRequest<T>(path: string, options: RequestInit = {}): Promise<ApiResponse<T>> {
   const headers = new Headers(options.headers);
